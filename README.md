@@ -99,7 +99,7 @@ python -m pip install --upgrade pip
 pip install customtkinter
 ```
 
-**Install the cryptography library**
+**Install the cryptography library:**
 ```
 pip install cryptography
 ```
