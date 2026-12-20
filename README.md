@@ -16,7 +16,7 @@ This project provides a digital alternative, allowing you to securely store and 
 
 Developed almost entirely with AI assistance, but always under my direct supervision and with full involvement in the code.
 
-## Functionality / Usage Example
+## Usage Example
 
 1. Initial Setup – Master Password
 
