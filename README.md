@@ -16,7 +16,7 @@ This project provides a digital alternative, allowing you to securely store and 
 
 Developed almost entirely with AI assistance, but always under my direct supervision and with full involvement in the code.
 
-Functionality / Usage Example
+## Functionality / Usage Example
 
 1. Initial Setup – Master Password
 
@@ -70,7 +70,7 @@ The corresponding entry is then removed from the Vault.
 
 The "LOGOUT" button takes you back to the login screen, allowing you to lock your Vault and return to the authentication stage.
 
-Technical Structure
+## Technical Structure
 
 After the Vault is created, the application generates a vault.json file, which acts as the local database used to store and retrieve credentials whenever necessary.
 
