@@ -4,52 +4,102 @@
 ![](preview%203.png)
 ![](preview%204.png)
 
-# Gestore Password
+# Password Manager
 
-## Descrizione
+## Description
 
-Si tratta di un Gestore Password fatto in Python con la moderna interfaccia grafica "**CustomTkinter**".  
-Per chi non conosce, prima in maniera catacea si tenevano raggruppati tutti i dati quali nome utente, mail e password, dove c'è il rischio di perderli, o che vada in mano a qualcuno, o che si rovini o strappi il foglio, mentre questa è una soluzione digitale che permette di abbandonare la carta, tenendo raggruppato tutto il necessario.  
-Quasi interamente fatto con IA, ma sempre con la mia supervisione al codice.
+A password manager developed in Python using the modern CustomTkinter graphical interface framework.
 
-## Funzionamento/Esempio di Utilizzo
+Before digital password managers became common, people often stored their credentials on paper, keeping usernames, email addresses, and passwords together in notebooks or handwritten lists. However, this approach comes with several risks: losing the information, damaging the paper, or allowing someone else to access it.
 
-L'app parte inizialmente con una schermata "Login" di creazione ***Vault***, dove chiede di inserire una ***Master Password***. Questa è la **MADRE** di tutte le vostre password, perchè prima si deve accedere al vostro "**Vault**" attraverso la **Master Password** e poi potrete accedere a tutti i vostri dati (per aumentare il livello di sicurezza) quindi non dimenticate **MAI** la **MASTER PASSWORD**.  
+This project provides a digital alternative, allowing you to securely store and organize all your credentials in one place, without relying on paper records.
 
-Dopo aver creato un **Vault**, sarete nella Home con un display che mostra tutti i dati salvati e di sotto sono presenti 3 barre per inserire i dati necessari per essere salvati.  
+Developed almost entirely with AI assistance, but always under my direct supervision and with full involvement in the code.
 
-Nella barra "Username" potrete mettere o solo il **Nome Utente** o solo l'**Email** o entrambi.  
+Functionality / Usage Example
 
-Il tasto "Aggiungi/Aggiorna" serve sia per salvare nuovi dati, mentre se volete modificare quelli di una piattaforma che avete già salvato, serve inserire nelle 3 barre i nuovi 3 dati, **ASSICURATEVI** che il **NOME** della piattaforma sia **CORRETTO** e vedrete le modifcihe apportate correttamente.  
+1. Initial Setup – Master Password
 
-Nel momento in cui vorrete recuperare una Password salvata, dovrete soltanto inserire il **NOME** della Piattaforma nella barra **"Sito"** e poi premere il tasto "**Copia Password**" e verrà automaticamente copiata negli appunti, pronta per essere incollata.
+When launched for the first time, the application displays a login screen where you can create your encrypted Vault by setting a Master Password.
 
-Per eliminare una voce o i dati di una piattaforma, serve soltanto inserire il **NOME** della Piattaforma nella barra **"Sito"** e poi premere il tasto "**Elimina**" per cancellarla **DEFINITIVAMENTE**.
+The Master Password is the key to accessing all your stored credentials. You must authenticate with it before gaining access to your Vault and its contents.
 
-Il tasto "**Esci**" serve per tornare alla schermata di Login.
+Important: Your Master Password is essential. Make sure you never forget it.
 
-## Dettagli Struttura
+2. Main Dashboard
 
-Dopo la creazione del "***Vault***" il software crea un file "**vault.json**" che fa da "database" per permettere di salvare/caricare i dati all'occorrenza.
+Once the Vault has been created and successfully unlocked, you are taken to the main dashboard.
 
-Per ragioni di ***sicurezza***, ho applicato i seguenti accorgimenti:
+The interface displays all your saved credentials in individual rows, showing only the platform name and username for each entry.
 
-- La creazione di una "**Master Password**" come accesso al **Vault**.
-- La password digitata nella barra "**Password**" viene mostrata attraverso i "*" per ogni carattere inserito.
-- Dopo la copia della Password tramite il click al tasto "**Copia Password**", la password viene copiata direttamente negli appunti pronta per essere incollata ma **SOLO PER 15 SECONDI**.
-- La scrittura del file "**vault.json**" e di **TUTTI** i dati al suo interno, viene applicata attraverso un sistema di ***CRITTOGRAFIA*** chiamato "**Fernet**" tramite la Libreria "**cryptography**".
+Below the list, three input fields allow you to enter the information required to save or update credentials.
 
-## Installazione
+3. Adding and Updating Credentials
 
-**È richiesta la versione minima v3.7 di Python.**  
-[Aggiorna](https://www.python.org/downloads/)
+Platform / Website: Enter the name of the website or platform associated with the credentials.
 
-**Installa il Framework grafico moderno da terminale:**  
+Username: You can enter a username, an email address, or both.
+
+Password: Enter the password associated with the account.
+
+The "ADD / UPDATE" button serves two purposes:
+
+Add: Saves a new set of credentials.
+
+Update: Modifies an existing entry.
+
+To update an existing platform, simply enter the new information in the three input fields.
+
+Make sure the platform name matches the existing entry correctly so that the application can identify which credentials need to be updated.
+
+4. Retrieving Passwords
+
+Whenever you need to retrieve a saved password, simply enter the platform name in the "WEBSITE" field and click "COPY PASSWORD".
+
+The password is automatically copied to your system clipboard, ready to be pasted wherever needed.
+
+For security reasons, clipboard access is temporary: the copied password is automatically cleared after 15 seconds.
+
+5. Deleting Credentials
+
+To permanently delete a platform's saved credentials, enter its name in the "WEBSITE" field and click "DELETE".
+
+The corresponding entry is then removed from the Vault.
+
+6. Logout
+
+The "LOGOUT" button takes you back to the login screen, allowing you to lock your Vault and return to the authentication stage.
+
+Technical Structure
+
+After the Vault is created, the application generates a vault.json file, which acts as the local database used to store and retrieve credentials whenever necessary.
+
+For security purposes, I implemented the following measures:
+
+Master Password Authentication: Access to the Vault is protected by a Master Password.
+
+Password Masking: Characters entered in the password field are hidden and displayed as asterisks (*).
+
+Temporary Clipboard Access: Retrieved passwords are copied to the clipboard and automatically cleared after 15 seconds.
+
+Fernet Encryption: The vault.json file and all the data stored inside it are protected using Fernet symmetric encryption, provided by the Python cryptography library.
+
+## Installation
+
+**Python v3.7 or later is required.**  
+[Update](https://www.python.org/downloads/)
+
+**Update PIP:**
+```
+python -m pip install --upgrade pip
+```
+
+**Install the CustomTkinter GUI framework:**  
 ```
 pip install customtkinter
 ```
 
-**Installa la Libreria per la Crittografia**
+**Install the cryptography library**
 ```
 pip install cryptography
 ```
